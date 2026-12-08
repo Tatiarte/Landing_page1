@@ -1,0 +1,16 @@
+:root {
+  --principal: #e5383b;        /* botones, iconos, enlaces "Learn More" */
+  --principal-hover: #ff4d4f;  /* botón al pasar el mouse */
+  --fondo: #0b1216;            /* fondo de la página (negro azulado) */
+  --fondo-footer: #000000;     /* fondo del footer */
+  --superficie: #151b21;       /* fondo de las tarjetas */
+  --borde: #262d33;            /* borde de tarjetas y línea del header */
+  --texto: #ffffff;            /* títulos */
+  --texto-suave: #a8abb0;      /* párrafos y descripciones */
+  --fuente: "Inter", sans-serif;
+  --radio: 12px;               /* esquinas redondeadas */
+}
+
+body'{
+    background: red;
+}
