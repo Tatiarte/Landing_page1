@@ -1,16 +1,324 @@
 :root {
-  --principal: #e5383b;        /* botones, iconos, enlaces "Learn More" */
-  --principal-hover: #ff4d4f;  /* botón al pasar el mouse */
-  --fondo: #0b1216;            /* fondo de la página (negro azulado) */
-  --fondo-footer: #000000;     /* fondo del footer */
-  --superficie: #151b21;       /* fondo de las tarjetas */
-  --borde: #262d33;            /* borde de tarjetas y línea del header */
-  --texto: #ffffff;            /* títulos */
-  --texto-suave: #a8abb0;      /* párrafos y descripciones */
+  --principal: #e5383b;
+  /* botones, iconos, enlaces "Learn More" */
+  --principal-hover: #ff4d4f;
+  /* botón al pasar el mouse */
+  --fondo: #0b1216;
+  /* fondo de la página (negro azulado) */
+  --fondo-footer: #000000;
+  /* fondo del footer */
+  --superficie: #151b21;
+  /* fondo de las tarjetas */
+  --borde: #262d33;
+  /* borde de tarjetas y línea del header */
+  --texto: #ffffff;
+  /* títulos */
+  --texto-suave: #a8abb0;
+  /* párrafos y descripciones */
   --fuente: "Inter", sans-serif;
-  --radio: 12px;               /* esquinas redondeadas */
+  --radio: 12px;
+  /* esquinas redondeadas */
 }
 
-body'{
-    background: red;
+/* ===== 2. RESET: borra los estilos que pone el navegador ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ===== 3. BASE: estilos de toda la página ===== */
+body {
+  font-family: var(--fuente);
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+/* ===== 4. CLASES QUE SE REPITEN ===== */
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.menu {
+  display: flex;
+  gap: 24px;
+}
+
+.boton {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background-color: var(--principal);
+  color: white;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.boton:hover {
+  background-color: var(--principal-hover);
+}
+
+.enlace {
+  color: var(--principal);
+  font-weight: 600;
+}
+
+.enlace-flecha {
+  color: var(--principal);
+  font-weight: 600;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background-color: var(--borde);
+  border-radius: var(--radio);
+
+}
+
+.tarjeta img {
+  width: 48px;
+  height: 48px;
+}
+
+.tarjeta:hover {
+  background-color: var(--principal-hover);
+}
+
+
+/* ===== 5. BLOQUES: SECCIONES ===== */
+
+/* === Header ==*/
+.header .contenedor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--borde);
+  padding-bottom: 16px;
+  padding-top: 16px;
+
+}
+
+.logo-principal img {
+  height: 40px;
+  width: auto;
+}
+
+
+/* === HERO ==*/
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 32px;
+}
+
+.hero-imagen { min-width: 0; } 
+
+.hero-text,
+.hero-imagen {
+  flex: 1;
+}
+
+.hero-text h1 {
+  margin: 0 0 12px;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.hero-text p {
+  margin: 0 0 20px;
+  color: var(--texto-suave);
+}
+
+.hero-botones {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+
+}
+
+
+/* == SECTION 1 == 
+======================*/
+.contenedor-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 60 px 0;
+}
+
+
+
+
+/* == SECTION 2 == 
+======================*/
+
+.servicios-encabezado {
+  text-align: center;
+  margin-top: 32px; /* da espacio encima del elemento */
+  margin-bottom: 32px; /* da espacio debajo del elemento */
+  
+}
+
+.servicios-encabezado p {
+  color: var(--texto-suave);
+}
+
+.servicios-contenido {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  padding-bottom: 12px;
+  margin: 0 0 60px;
+}
+
+
+/* == SECTION 3 == 
+======================*/
+.patrocinadores {
+  text-align: center;
+  color: var(--texto-suave);
+  margin: 20px;
+}
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  padding-bottom: 12px;
+  margin: 40px;
+  align-items: center;
+}
+
+.logos img {
+  height: 40px;
+  width: auto;
+  margin: 0 auto;
+}
+
+/* == FOOTER  == 
+======================*/
+
+.footer {
+
+  background: var(--fondo-footer);
+
+}
+
+.footer .contenedor {
+  padding-top: 48px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.footer .logo img {
+  height: 40px;
+  font-weight: 800;
+}
+
+.redes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  padding-bottom: 12px;
+  
+}
+
+.redes img 
+{ width: 24px; 
+  height: 24px; }
+
+.footer-arriba {
+  align-items: center;
+  padding-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--borde);
+}
+
+.footer-abajo {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 24px;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+
+
+/* ===== 6. RESPONSIVE ===== */
+
+/* Celular: pantallas de 768px o menos */
+@media (max-width: 768px) {
+
+  /* HEADER: logo, menú y botón uno debajo del otro */
+  .header .contenedor {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* El menú: si los enlaces no caben, bajan de línea */
+  .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* HERO: texto arriba, imagen abajo */
+  .hero {
+    flex-direction: column;
+    padding: 32px 24px;
+  }
+
+  /* Título más pequeño para que quepa */
+  .hero-text h1 {
+    font-size: 1.8rem;
+  }
+
+  /* SECCIONES 1 y 2: una tarjeta por fila */
+  .contenedor-tarjetas,
+  .servicios-contenido {
+    grid-template-columns: 1fr;
+  }
+
+  /* TRUSTED BY: 2 logos por fila */
+  .logos {
+    grid-template-columns: 1fr 1fr;
+    margin: 24px 0;
+  }
+
+  /* FOOTER: todo en columna y centrado */
+  .footer-arriba,
+  .footer-abajo {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
 }
